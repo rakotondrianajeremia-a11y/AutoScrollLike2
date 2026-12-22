@@ -26,12 +26,22 @@ class MainActivity : Activity() {
         dbl.isChecked = prefs.getBoolean("double_tap", false)
         orange.isChecked = prefs.getBoolean("skip_orange", true)
 
+        val sstart = findViewById<EditText>(R.id.sstart)
+        val send = findViewById<EditText>(R.id.send)
+        val sms = findViewById<EditText>(R.id.sms)
+        sstart.setText(prefs.getInt("swipe_start", 75).toString())
+        send.setText(prefs.getInt("swipe_end", 15).toString())
+        sms.setText(prefs.getLong("swipe_ms", 180L).toString())
+
         fun save() {
             prefs.edit()
                 .putLong("min_ms", (min.text.toString().toLongOrNull() ?: 2L) * 1000)
                 .putLong("max_ms", (max.text.toString().toLongOrNull() ?: 5L) * 1000)
                 .putBoolean("double_tap", dbl.isChecked)
                 .putBoolean("skip_orange", orange.isChecked)
+                .putInt("swipe_start", sstart.text.toString().toIntOrNull() ?: 75)
+                .putInt("swipe_end", send.text.toString().toIntOrNull() ?: 15)
+                .putLong("swipe_ms", sms.text.toString().toLongOrNull() ?: 180L)
                 .apply()
         }
 

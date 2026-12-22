@@ -10,6 +10,12 @@
         <EditText android:id="@+id/min" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2" android:inputType="number" />
         <TextView android:id="@+id/l2" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Délai maximum (secondes)" />
         <EditText android:id="@+id/max" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="5" android:inputType="number" />
+        <TextView android:id="@+id/l3" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Défilement : départ (% de la hauteur, 50 à 95)" />
+        <EditText android:id="@+id/sstart" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="75" android:inputType="number" />
+        <TextView android:id="@+id/l4" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Défilement : arrivée (% de la hauteur, 5 à 45)" />
+        <EditText android:id="@+id/send" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="15" android:inputType="number" />
+        <TextView android:id="@+id/l5" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Durée du geste (ms, plus petit = plus rapide)" />
+        <EditText android:id="@+id/sms" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="180" android:inputType="number" />
         <CheckBox android:id="@+id/dbl" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Double clic" />
         <CheckBox android:id="@+id/orange" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ne pas cliquer si orange" />
         <Button android:id="@+id/start" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="3. Démarrer" />

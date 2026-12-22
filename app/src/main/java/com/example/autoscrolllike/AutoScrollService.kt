@@ -30,15 +30,13 @@ class AutoScrollService : AccessibilityService() {
     var maxDelayMs = 5000L
     var useDoubleTap = true
     var skipOrange = true
+    private var swipeStart = 0.75f // fraction de la hauteur
+    private var swipeEnd = 0.15f
+    private var swipeMs = 180L
     private var session = 0 // ignore les réponses reçues après un arrêt
 
     companion object {
         var instance: AutoScrollService? = null
-
-        // Réglages du défilement (fraction de la hauteur de l'écran)
-        private const val SWIPE_START = 0.88f // départ, en bas
-        private const val SWIPE_END = 0.12f   // arrivée, en haut
-        private const val SWIPE_MS = 180L     // plus petit = plus rapide
     }
 
     override fun onServiceConnected() {
@@ -56,6 +54,9 @@ class AutoScrollService : AccessibilityService() {
         maxDelayMs = prefs.getLong("max_ms", 5000L).coerceAtLeast(minDelayMs)
         useDoubleTap = prefs.getBoolean("double_tap", true)
         skipOrange = prefs.getBoolean("skip_orange", true)
+        swipeStart = prefs.getInt("swipe_start", 75).coerceIn(50, 95) / 100f
+        swipeEnd = prefs.getInt("swipe_end", 15).coerceIn(5, 45) / 100f
+        swipeMs = prefs.getLong("swipe_ms", 180L).coerceIn(50L, 1000L)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
@@ -229,10 +230,10 @@ class AutoScrollService : AccessibilityService() {
         val wait = if (maxDelayMs > minDelayMs) Random.nextLong(minDelayMs, maxDelayMs + 1) else minDelayMs
         handler.postDelayed({
             val swipe = Path().apply {
-                moveTo(dm.widthPixels / 2f, dm.heightPixels * SWIPE_START)
-                lineTo(dm.widthPixels / 2f, dm.heightPixels * SWIPE_END)
+                moveTo(dm.widthPixels / 2f, dm.heightPixels * swipeStart)
+                lineTo(dm.widthPixels / 2f, dm.heightPixels * swipeEnd)
             }
-            dispatch(swipe to 0L, duration = SWIPE_MS, reportCancel = true)
+            dispatch(swipe to 0L, duration = swipeMs, reportCancel = true)
             handler.postDelayed({ runCycle() }, Random.nextLong(1400L, 2400L))
         }, wait)
     }
