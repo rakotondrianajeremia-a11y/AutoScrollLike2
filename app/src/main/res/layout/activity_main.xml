@@ -1,0 +1,19 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/count" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Clics : 0" android:textSize="28sp" />
+        <TextView android:id="@+id/point" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Point : -" />
+        <Button android:id="@+id/access" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="1. Activer l’accessibilité" />
+        <Button android:id="@+id/pick" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2. Choisir le point" />
+        <TextView android:id="@+id/l1" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Délai minimum (secondes)" />
+        <EditText android:id="@+id/min" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2" android:inputType="number" />
+        <TextView android:id="@+id/l2" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Délai maximum (secondes)" />
+        <EditText android:id="@+id/max" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="5" android:inputType="number" />
+        <CheckBox android:id="@+id/dbl" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Double clic" />
+        <CheckBox android:id="@+id/orange" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ne pas cliquer si orange" />
+        <Button android:id="@+id/start" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="3. Démarrer" />
+        <Button android:id="@+id/stop" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Arrêter" />
+        <Button android:id="@+id/reset" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Remettre le compteur à zéro" />
+    </LinearLayout>
+</ScrollView>
